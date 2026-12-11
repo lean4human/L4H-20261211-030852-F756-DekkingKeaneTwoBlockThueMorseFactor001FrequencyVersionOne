@@ -24,6 +24,30 @@
           "value": "该猜想给出了不动点中一个三字母因子的精确频率，并断言计数比例沿所有前缀长度收敛。"
         }
       },
+      "review": {
+        "boundary_cases": "Prefix lengths below three have no complete windows. The totalized value at zero is irrelevant for convergence, and the recurrence includes the first output triple.",
+        "correspondence": {
+          "conclusion": "The ratio of complete occurrences of zero zero one to the natural prefix length converges in the real numbers to one eighth.",
+          "correspondence": "The equations express equality with the concatenation of substituted pairs. The finite range and Boolean predicate count precisely the complete windows of the manuscript, and the limit uses the proposed real value.",
+          "definitions": "The letters are binary and indexed from zero. Page five gives the two zero seed letters and the four substitution rows, acting on disjoint consecutive pairs as on page one.",
+          "hypotheses": "The word has zero at its first two positions and satisfies all three output equations for every nonnegative block index.",
+          "reviewer": "site-review-QNh16xmMbW6EYHhVBei5v_0Z1IiSTB1RLvQdlj7RAis",
+          "scope": "The obligation covers the second of three explicitly conjectured factor values on page six. The general existence of all word frequencies and the numbered single-letter conjecture are separate questions.",
+          "source_statement": "Page six of the first arXiv version states that the factor zero zero one has conjectured frequency one eighth, as the second concrete example immediately preceding Conjecture Four."
+        },
+        "dependencies": "The target imports Mathlib for natural ranges, Boolean predicates, real arithmetic and convergence. Source definitions are on pages one and five.",
+        "domains": "Indices and prefix lengths are natural numbers, letters are Boolean with false representing zero, and ratios and their limits take real values.",
+        "evidence": {
+          "audit_sha256": "544282b5db1a118797b21ddb9bc170dd86fcd02c88d61841cec77f1a1fae9257",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d711efdb05177ec961e10a5d4ebaa770c0016f2551a15d183d0564a11b27ba19"
+        },
+        "nonvacuity": "The seed and equations construct a unique infinite word because every position after the two seed letters reads a smaller position. The paper constructs the same word from nested prefixes.",
+        "preparer": "site-publication-0efa7d654f1b3ee137d641b0ef2e1bae4aefda02",
+        "reviewer": "site-review-QNh16xmMbW6EYHhVBei5v_0Z1IiSTB1RLvQdlj7RAis",
+        "source_sha256": "2b6beb9595b7af8f3caa43dce3ec58642dbe2b9588c4e8f3487ef0230d278713",
+        "target_digest": "f83ce10a679c5b347500eee47f727f67cca094d9770a9d4a98188e7da6d513c3"
+      },
       "source": {
         "authors": [
           "Michel Dekking",
@@ -35,7 +59,7 @@
         "revision": "0efa7d654f1b3ee137d641b0ef2e1bae4aefda02",
         "sha256": "2b6beb9595b7af8f3caa43dce3ec58642dbe2b9588c4e8f3487ef0230d278713"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f83ce10a679c5b347500eee47f727f67cca094d9770a9d4a98188e7da6d513c3"
     }
   }
