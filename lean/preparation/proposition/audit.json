@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Positions zero and one are the seed. The first output block starts at zero, and the complement of the second seed letter gives position two.",
+      "clause": "word-and-seed",
+      "conclusion": "Together the seed and the block equations select the same word whose factor frequency is asserted in the conclusion.",
+      "definitions": "The manuscript names the zero-indexed binary word with initial pair zero zero. Boolean false represents zero and Boolean true represents one.",
+      "dependencies": "The initial letters use natural positions, Boolean values and equality. Page five of the source identifies the seed of the fixed point.",
+      "hypotheses": "The first two implications prescribe false at positions zero and one, agreeing with the two initial letters given in the first arXiv version.",
+      "nonvacuity": "The source constructs the seeded word by convergent finite prefixes. The equations also construct it recursively on the output index once the first two letters are fixed.",
+      "quantifiers": "The universal variable ranges over words indexed by natural numbers with Boolean letters. The implications restrict the conjecture to words satisfying the seed and fixed point equations.",
+      "scope_and_credit": "Dekking and Keane specify the zero-zero seed on page five and use that word for the second concrete factor frequency on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At block index zero the first two equations are identities and the third complements the second seed letter. At positive block indices each input actually read precedes its output.",
+      "clause": "two-block-fixed-point",
+      "conclusion": "The three equations are equivalent to equality between the original word and the concatenation of all substituted triples.",
+      "definitions": "Each ordered input pair becomes its first letter, its second letter, and the complement of its second letter. The four rows are zero zero one, zero one zero, one zero one, and one one zero, in the manuscript order.",
+      "dependencies": "The table uses Boolean complement for its third letter and natural arithmetic for indices. Page one defines pair substitution and page five gives the specific table and equations.",
+      "hypotheses": "Input pairs are contiguous and disjoint, starting at twice the block index. The corresponding output triple begins at three times that index.",
+      "nonvacuity": "After the seed, the equation for each residue reads a smaller index. Recursion therefore supplies a word and fixes it uniquely.",
+      "quantifiers": "The recurrence is required for every natural block index. Each output has one of three residues and lies in exactly one consecutive output block.",
+      "scope_and_credit": "Dekking and Keane print this ordered table and these three equations on page five of the first arXiv version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths zero, one and two give an empty range. At length three only start zero is eligible and the first output triple satisfies the predicate.",
+      "clause": "factor-count",
+      "conclusion": "The cardinality counts exactly the complete occurrences of zero zero one and the ratio divides its real cast by the whole prefix length.",
+      "definitions": "Membership in the natural range ending before the prefix length minus two is equivalent to requiring the last letter to lie strictly inside the prefix. The predicate selects three consecutive letters false, false and true.",
+      "dependencies": "Mathlib provides the finite range, the filter and its cardinality on natural indices, followed by the coercion to the real numbers.",
+      "hypotheses": "Counting uses the same zero-indexed fixed point. The seed and block equations impose no further restriction on prefix lengths or on the eligible starting positions.",
+      "nonvacuity": "The displayed source word begins with zero zero one, which already occurs in its length three prefix. The sequence of prefix lengths is unbounded.",
+      "quantifiers": "At each positive natural prefix length every eligible natural start is counted individually. The window test imposes no disjointness condition.",
+      "scope_and_credit": "The source conjectures the frequency of the consecutive factor zero zero one. Allowing windows that cross the end adds at most two starts, which leaves the limiting ratio unchanged.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean totalizes real division at the zero prefix length. Eventual natural lengths determine convergence, so this initial value does not affect the limit.",
+      "clause": "limiting-frequency",
+      "conclusion": "The positive conjecture asserts that the ratio converges and has limit exactly one eighth, both expressed by convergence to that real number.",
+      "definitions": "The formal conclusion uses the filter of natural lengths tending to infinity and real neighborhoods of one eighth. Its input is the real ratio of the window count to prefix length.",
+      "dependencies": "Mathlib provides the real ratio and the convergence operators Filter.Tendsto, Filter.atTop and nhds.",
+      "hypotheses": "The only hypotheses are the two initial letters and the three recurrence equations at every natural block index.",
+      "nonvacuity": "The seeded recurrence has a word and the natural prefix lengths are unbounded. The implication demands convergence on a genuine infinite domain.",
+      "quantifiers": "The limit is along all natural prefix lengths tending to infinity. It is required for every word satisfying the seed and recurrence, which together determine the unique source word.",
+      "scope_and_credit": "The exact value is the second factor conjectured by Dekking and Keane just before Conjecture Four. Their numbered Conjecture Four concerns the frequency of the single letter one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d711efdb05177ec961e10a5d4ebaa770c0016f2551a15d183d0564a11b27ba19",
+  "repository": "lean4human/L4H-20261211-030852-F756-DekkingKeaneTwoBlockThueMorseFactor001FrequencyVersionOne",
+  "reviewer_operation": "site-review-QNh16xmMbW6EYHhVBei5v_0Z1IiSTB1RLvQdlj7RAis",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript retains the source seed, the ordered four-row substitution, and all three recurrence equations at every natural block index. The paper constructs this word on page five and conjectures the second concrete factor frequency on page six. The finite filter counts exactly the complete occurrences and the limit ranges over all natural prefix lengths. Counting starts even when a window crosses the end adds at most two, which leaves the limiting ratio unchanged. Convergence to one eighth captures both the existence of the limit and the precise value requested.",
+  "source_digest": "2b6beb9595b7af8f3caa43dce3ec58642dbe2b9588c4e8f3487ef0230d278713",
+  "target_id": "proposition"
+}

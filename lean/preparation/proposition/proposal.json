@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The word $x^{(00)}=x_0x_1\\cdots$ starts with $x_0=x_1=0$ and is fixed by the following two-block substitution from the first arXiv version. The rule acts on consecutive disjoint pairs starting at position zero.",
+      "id": "word-and-seed",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ x : ℕ → Bool,\n    x 0 = false →\n    x 1 = false →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The word $x^{(00)}=x_0x_1\\cdots$ starts with $x_0=x_1=0$ and is fixed by the following two-block substitution from the first arXiv version. The rule acts on consecutive disjoint pairs starting at position zero.\n\n$$\n\\kappa_{\\mathrm{TM}}(00)=001,\\quad\n\\kappa_{\\mathrm{TM}}(01)=010,\\quad\n\\kappa_{\\mathrm{TM}}(10)=101,\\quad\n\\kappa_{\\mathrm{TM}}(11)=110.\n$$\n\nEquivalently, its letters satisfy the following recurrences for every nonnegative integer $n$.\n\n$$\nx_{3n}=x_{2n},\\qquad\nx_{3n+1}=x_{2n+1},\\qquad\nx_{3n+2}=1-x_{2n+1}.\n$$",
+      "id": "two-block-fixed-point",
+      "lean_fragment": "    (∀ n : ℕ,\n      x (3 * n) = x (2 * n) ∧\n      x (3 * n + 1) = x (2 * n + 1) ∧\n      x (3 * n + 2) = Bool.not (x (2 * n + 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $x^{(00)}=x_0x_1\\cdots$ be the binary fixed point defined below. For each positive integer $N$, count the occurrences of $001$ contained in its prefix of length $N$. Count every starting position, allowing overlaps.\n\n$$\nC_N=\\#\\bigl\\{i\\in\\mathbb{N}\\mid i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,0,1)\\bigr\\}.\n$$",
+      "id": "factor-count",
+      "lean_fragment": "      (fun N : ℕ =>\n        (((Finset.range (N - 2)).filter\n          (fun i => x i = false ∧ x (i + 1) = false ∧ x (i + 2) = true)).card : ℝ) /\n          (N : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that the limit exists and has the following value.\n\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac18.\n$$",
+      "id": "limiting-frequency",
+      "lean_fragment": "    Filter.Tendsto\n      (fun N : ℕ =>\n        (((Finset.range (N - 2)).filter\n          (fun i => x i = false ∧ x (i + 1) = false ∧ x (i + 2) = true)).card : ℝ) /\n          (N : ℝ))\n      Filter.atTop (nhds (1 / 8 : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0efa7d654f1b3ee137d641b0ef2e1bae4aefda02",
+  "reading": {
+    "en": {
+      "contribution": "In the fixed point beginning with two zeros, the target asserts that the count of complete occurrences of zero zero one divided by the prefix length converges to one eighth along all positive prefix lengths.",
+      "credit": "Michel Dekking and Mike Keane introduced the substitution and proposed this exact frequency in Section Four of the first arXiv version of Two-block substitutions and morphic words, released in 2022.",
+      "motivation": "Counting three consecutive letters measures how the two-block substitution arranges neighboring letters in its fixed point.",
+      "statement": "Let $x^{(00)}=x_0x_1\\cdots$ be the binary fixed point defined below. For each positive integer $N$, count the occurrences of $001$ contained in its prefix of length $N$. Count every starting position, allowing overlaps.\n\n$$\nC_N=\\#\\bigl\\{i\\in\\mathbb{N}\\mid i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,0,1)\\bigr\\}.\n$$\n\nThe conjecture is that the limit exists and has the following value.\n\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac18.\n$$",
+      "title": "Frequency of zero-zero-one in the Thue–Morse two-block fixed point"
+    },
+    "zh": {
+      "contribution": "本题断言，在以两个零开头的不动点中，前缀内完整出现的因子零零一的次数除以前缀长度所得的比例，沿所有正整数前缀长度收敛到八分之一。",
+      "credit": "Michel Dekking 与 Mike Keane 在二〇二二年发布的预印本《双块替换与形态词》第一版第四节定义该替换，并猜想这个精确的因子频率。",
+      "motivation": "统计连续三个字母的出现频率，可以了解双块替换如何排列不动点中的相邻字母。",
+      "statement": "设 $x^{(00)}=x_0x_1\\cdots$ 为下文定义的二元不动点。对每个正整数 $N$，统计完全落在长度为 $N$ 的前缀内的因子 $001$。每个符合条件的起点计一次，允许重叠。\n\n$$\nC_N=\\#\\bigl\\{i\\in\\mathbb{N}\\mid i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,0,1)\\bigr\\}.\n$$\n\n猜想断言下列极限存在且等于所给值。\n\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac18.\n$$",
+      "title": "Thue–Morse 双块替换不动点中因子零零一的频率"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-030852-F756-DekkingKeaneTwoBlockThueMorseFactor001FrequencyVersionOne",
+  "review_scope": {
+    "boundary_cases": "Prefix lengths below three have no complete windows. The totalized value at zero is irrelevant for convergence, and the recurrence includes the first output triple.",
+    "correspondence": {
+      "conclusion": "The ratio of complete occurrences of zero zero one to the natural prefix length converges in the real numbers to one eighth.",
+      "correspondence": "The equations express equality with the concatenation of substituted pairs. The finite range and Boolean predicate count precisely the complete windows of the manuscript, and the limit uses the proposed real value.",
+      "definitions": "The letters are binary and indexed from zero. Page five gives the two zero seed letters and the four substitution rows, acting on disjoint consecutive pairs as on page one.",
+      "hypotheses": "The word has zero at its first two positions and satisfies all three output equations for every nonnegative block index.",
+      "reviewer": "site-review-QNh16xmMbW6EYHhVBei5v_0Z1IiSTB1RLvQdlj7RAis",
+      "scope": "The obligation covers the second of three explicitly conjectured factor values on page six. The general existence of all word frequencies and the numbered single-letter conjecture are separate questions.",
+      "source_statement": "Page six of the first arXiv version states that the factor zero zero one has conjectured frequency one eighth, as the second concrete example immediately preceding Conjecture Four."
+    },
+    "dependencies": "The target imports Mathlib for natural ranges, Boolean predicates, real arithmetic and convergence. Source definitions are on pages one and five.",
+    "domains": "Indices and prefix lengths are natural numbers, letters are Boolean with false representing zero, and ratios and their limits take real values.",
+    "nonvacuity": "The seed and equations construct a unique infinite word because every position after the two seed letters reads a smaller position. The paper constructs the same word from nested prefixes.",
+    "preparer": "site-publication-0efa7d654f1b3ee137d641b0ef2e1bae4aefda02",
+    "reviewer": "site-review-QNh16xmMbW6EYHhVBei5v_0Z1IiSTB1RLvQdlj7RAis",
+    "source_sha256": "2b6beb9595b7af8f3caa43dce3ec58642dbe2b9588c4e8f3487ef0230d278713",
+    "target_digest": "f83ce10a679c5b347500eee47f727f67cca094d9770a9d4a98188e7da6d513c3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michel Dekking",
+      "Mike Keane"
+    ],
+    "locator": "Section 4, page 6, the second factor-frequency example in the paragraph immediately before Conjecture 4",
+    "path": "README.md",
+    "prior_credit": "Michel Dekking and Mike Keane introduced the two-block substitution and conjectured this exact factor frequency in the first arXiv version of their paper.",
+    "revision": "0efa7d654f1b3ee137d641b0ef2e1bae4aefda02",
+    "sha256": "2b6beb9595b7af8f3caa43dce3ec58642dbe2b9588c4e8f3487ef0230d278713"
+  },
+  "source_digest": "2b6beb9595b7af8f3caa43dce3ec58642dbe2b9588c4e8f3487ef0230d278713",
+  "sources": {
+    "README.md": {
+      "sha256": "2b6beb9595b7af8f3caa43dce3ec58642dbe2b9588c4e8f3487ef0230d278713"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ x : ℕ → Bool,\n    x 0 = false →\n    x 1 = false →\n    (∀ n : ℕ,\n      x (3 * n) = x (2 * n) ∧\n      x (3 * n + 1) = x (2 * n + 1) ∧\n      x (3 * n + 2) = Bool.not (x (2 * n + 1))) →\n    Filter.Tendsto\n      (fun N : ℕ =>\n        (((Finset.range (N - 2)).filter\n          (fun i => x i = false ∧ x (i + 1) = false ∧ x (i + 2) = true)).card : ℝ) /\n          (N : ℝ))\n      Filter.atTop (nhds (1 / 8 : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "f83ce10a679c5b347500eee47f727f67cca094d9770a9d4a98188e7da6d513c3"
+  },
+  "target_id": "proposition"
+}
