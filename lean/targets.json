@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-030852-F756-DekkingKeaneTwoBlockThueMorseFactor001FrequencyVersionOne",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $x^{(00)}=x_0x_1\\cdots$ be the binary fixed point defined below. For each positive integer $N$, count the occurrences of $001$ contained in its prefix of length $N$. Count every starting position, allowing overlaps.\n\n$$\nC_N=\\#\\bigl\\{i\\in\\mathbb{N}\\mid i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,0,1)\\bigr\\}.\n$$\n\nThe conjecture is that the limit exists and has the following value.\n\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac18.\n$$",
+          "title": "Frequency of zero-zero-one in the Thue–Morse two-block fixed point",
+          "value": "The conjecture specifies the exact limiting frequency of a three-letter factor of the fixed point over all prefix lengths."
+        },
+        "zh": {
+          "statement": "设 $x^{(00)}=x_0x_1\\cdots$ 为下文定义的二元不动点。对每个正整数 $N$，统计完全落在长度为 $N$ 的前缀内的因子 $001$。每个符合条件的起点计一次，允许重叠。\n\n$$\nC_N=\\#\\bigl\\{i\\in\\mathbb{N}\\mid i+2<N,\\ (x_i,x_{i+1},x_{i+2})=(0,0,1)\\bigr\\}.\n$$\n\n猜想断言下列极限存在且等于所给值。\n\n$$\n\\lim_{N\\to\\infty}\\frac{C_N}{N}=\\frac18.\n$$",
+          "title": "Thue–Morse 双块替换不动点中因子零零一的频率",
+          "value": "该猜想给出了不动点中一个三字母因子的精确频率，并断言计数比例沿所有前缀长度收敛。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michel Dekking",
+          "Mike Keane"
+        ],
+        "locator": "Section 4, page 6, the second factor-frequency example in the paragraph immediately before Conjecture 4",
+        "path": "README.md",
+        "prior_credit": "Michel Dekking and Mike Keane introduced the two-block substitution and conjectured this exact factor frequency in the first arXiv version of their paper.",
+        "revision": "0efa7d654f1b3ee137d641b0ef2e1bae4aefda02",
+        "sha256": "2b6beb9595b7af8f3caa43dce3ec58642dbe2b9588c4e8f3487ef0230d278713"
+      },
+      "state": "preparing",
+      "target_digest": "f83ce10a679c5b347500eee47f727f67cca094d9770a9d4a98188e7da6d513c3"
+    }
+  }
 }
